@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>RBrain OAuth Callback</title>
+<style>body{font-family:monospace;max-width:800px;margin:60px auto;padding:20px;background:#1a1a1a;color:#e0e0e0}
+h2{color:#4caf50}.url{background:#2a2a2a;padding:16px;border-radius:8px;word-break:break-all;border:1px solid #444;cursor:pointer}
+.url:hover{border-color:#4caf50}.label{color:#888;font-size:12px;margin-bottom:6px}.copied{color:#4caf50}</style>
+</head>
+<body>
+<h2>✅ RBrain Slack Authorization</h2>
+<p>Copy the URL below and paste it back in your terminal:</p>
+<div class="label">Full redirect URL (click to copy):</div>
+<div class="url" id="url" onclick="copy()"></div>
+<p id="msg"></p>
+<script>
+  const url = window.location.href;
+  document.getElementById('url').textContent = url;
+  function copy() {
+    navigator.clipboard.writeText(url).then(() => {
+      document.getElementById('msg').textContent = '✅ Copied!';
+      document.getElementById('msg').className = 'copied';
+    });
+  }
+</script>
+</body>
+</html>
